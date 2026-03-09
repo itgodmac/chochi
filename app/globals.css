@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* PDF Slide Export Configuration */
+@media print {
+  @page {
+    size: 1440px 810px;
+    margin: 0;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: #0a0a0a !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Force each section and release chunk to be its own slide/page */
+  section,
+  .releases-page {
+    break-after: page !important;
+    page-break-after: always !important;
+    height: 810px !important;
+    width: 1440px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  /* Ensure background images print in their full layout */
+  .absolute {
+    z-index: 0 !important;
+  }
+
+  /* Hide scrollbars or interactive elements that shouldn't be in a PDF */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Remove navigation or hover dots if necessary, though they fit the Awwwards vibe */
+}
